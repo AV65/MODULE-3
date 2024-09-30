@@ -239,7 +239,7 @@ In this lesson, we explored the `useEffect` hook in React and learned how to:
 Check out these video tutorials to learn more about the `useEffect` Hook:
 
 - [useEffect Hook](https://www.youtube.com/watch?v=gv9ugDJ1ynU&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=14)
-- [useEffect Dependency Array](https://www.youtube.com/watch?v=4pO-HcG2igk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=8)
+- [useEffect Dependency Array](https://www.youtube.com/watch?v=jQc_bTFZ5_I&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=15)
 
 ---
 
