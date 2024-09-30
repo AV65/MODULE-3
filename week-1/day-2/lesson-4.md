@@ -1,290 +1,249 @@
-# Lesson 4 - Adding a Hamburger Menu for Mobile View
+# Lesson 3 - Understanding the `useEffect` Hook in React ⚛️
 
 ## Learning Objectives
 
-- Understand the importance of a hamburger menu for mobile views.
+- Understand what the `useEffect` hook is in React.
+- Learn how to use `useEffect` for side effects like data fetching or DOM updates.
+- Understand the use of the **dependency array** to control when `useEffect` runs.
+- Learn how to clean up effects to avoid memory leaks.
 
-- Learn how to implement a hamburger menu using HTML, CSS, and JavaScript.
+---
 
-- Recognize best practices for creating responsive navigation.
+### What is a Hook in React?
 
-## Introduction to Hamburger Menus
+In React, **Hooks** are special functions that let you use React features (like state and lifecycle methods) inside functional components. They allow us to add interactivity and side effects to our components without using class components.
 
-A hamburger menu is a type of button typically used to open a side navigation drawer. It's a popular choice for mobile views as it saves space and improves user experience by hiding the navigation links until they are needed.
+One of the most important hooks is `useEffect`, which helps us perform **side effects** such as:
 
-### What is a Hamburger Menu?
+- Fetching data from an API
+- Directly interacting with the DOM (e.g., adding event listeners)
+- Performing network requests
+- Updating the document title
 
-A hamburger menu consists of three horizontal lines that resemble a hamburger. When clicked, it toggles the visibility of a navigation menu, which is often hidden off-screen in mobile view.
+---
 
-## Creating a Hamburger Menu
+### Introduction to `useEffect`
 
-Here's a step-by-step guide to adding a hamburger menu to your website.
+The `useEffect` hook allows you to run side effects in your components after rendering. By default, it runs after every render, but you can control when it runs by using the **dependency array**.
 
-### HTML Structure
+Here’s a simple structure of `useEffect`:
 
-The HTML structure includes a header, a navigation menu, and a button for the hamburger menu.
-
-Great to hear that everything is working! Let's break down the code step-by-step to understand how the hamburger menu with a close button works in detail.
-
-#### HTML (`index.html`):
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hamburger Menu Example</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header>
-        <h1>My Website</h1>
-        <button id="menuToggle" class="menu-toggle">&#9776;</button>
-        <nav id="navMenu" class="nav-menu">
-            <button id="closeMenu" class="close-menu">&times;</button>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Services</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <script src="script.js"></script>
-</body>
-</html>
+```jsx
+useEffect(() => {
+  // Code to run (side effect)
+}, [dependencies]);
 ```
 
-1\. **DOCTYPE and Head Section**:
+- The first argument is a function where you write the side effect.
+- The second argument is an optional **dependency array** that tells React when to re-run the effect. If it’s empty, the effect will run only once after the component is first rendered.
 
-   - The `<!DOCTYPE html>` declaration defines the document type and version of HTML.
+---
 
-   - `<html lang="en">` specifies the language of the document.
+### Example 1: Changing the Document Title
 
-   - The `<head>` section includes metadata about the document, such as character encoding, viewport settings for responsive design, and the title of the page. It also links to an external CSS file (`styles.css`).
+Let’s start with a basic example. We’ll use `useEffect` to change the document title based on a piece of state.
 
-2\. **Body Section**:
+#### Code Example:
 
-   - `<header>`: Contains the website's title and navigation elements.
+```jsx
+import React, { useState, useEffect } from 'react';
 
-   - `<h1>`: Displays the website's title.
+function TitleUpdater() {
+  const [count, setCount] = useState(0);
 
-   - `<button id="menuToggle" class="menu-toggle">&#9776;</button>`: The hamburger menu button (`&#9776;` is the HTML entity for the hamburger icon). It has an ID of `menuToggle` and a class of `menu-toggle`.
+  useEffect(() => {
+    // This effect updates the document title
+    document.title = `You clicked ${count} times`;
+  }, [count]); // Dependency array with 'count'
 
-   - `<nav id="navMenu" class="nav-menu">`: The navigation menu container. It has an ID of `navMenu` and a class of `nav-menu`.
-
-     - `<button id="closeMenu" class="close-menu">&times;</button>`: The close button (`&times;` is the HTML entity for the "X" icon). It has an ID of `closeMenu` and a class of `close-menu`.
-
-     - `<ul>`: An unordered list containing the navigation links (`<li><a href="#">...</a></li>`).
-
-   - `<script src="script.js"></script>`: Links to the external JavaScript file (`script.js`).
-
-
-#### CSS (`styles.css`):
-
-```css
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>Click Me!</button>
+    </div>
+  );
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #333;
-    color: white;
-    padding: 10px 20px;
-}
-
-.menu-toggle {
-    font-size: 24px;
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
-    display: none;
-}
-
-.nav-menu {
-    display: flex;
-}
-
-.nav-menu ul {
-    display: flex;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.nav-menu li {
-    margin-left: 20px;
-}
-
-.nav-menu a {
-    text-decoration: none;
-    color: white;
-}
-
-.close-menu {
-    display: none;
-    font-size: 24px;
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
-    position: absolute;
-    top: 10px;
-    right: 20px;
-}
-
+export default TitleUpdater;
 ```
 
-1\. **Basic Layout and Styling**:
+#### Resulting Output:
 
-   - `body`: Sets the font, removes default margin and padding.
+When you click the button, the count increases, and the document title is updated to reflect the number of clicks (e.g., "You clicked 3 times").
 
-   - `header`: Uses flexbox for layout, sets background color, text color, and padding.
+---
 
-   - `.menu-toggle`: Styles the hamburger button, hides it by default.
+### Code Explanation:
 
-   - `.nav-menu`: Uses flexbox for layout, making the navigation menu a flex container.
+1. **`const [count, setCount] = useState(0);`**:
+   - We create a piece of state called `count` with an initial value of `0`. The `setCount` function updates the value of `count`.
 
-   - `.nav-menu ul`: Styles the unordered list within the navigation menu as a flex container, removing default list styling.
+2. **`useEffect(() => { ... }, [count]);`**:
+   - This is the `useEffect` hook. The function inside runs after every render.
+   - **`document.title = ...`** changes the title of the browser tab based on the current `count` value.
+   - The **dependency array** `[count]` ensures that this effect only runs when `count` changes, not on every render.
 
-   - `.nav-menu li`: Adds margin to list items.
+3. **`<button onClick={() => setCount(count + 1)}>Click Me!</button>`**:
+   - When the button is clicked, `setCount` is called, increasing the value of `count` by 1.
 
-   - `.nav-menu a`: Styles the navigation links, removing underline and setting text color.
+---
 
-   - `.close-menu`: Styles the close button, hides it by default, positions it in the top-right corner of the navigation menu.
+### Example 2: Fetching Data from an API
 
-#### Responsive Styles:
+In this example, we’ll use `useEffect` to fetch data from an API. We will simulate fetching user data when the component first loads.
 
-```css
-@media (max-width: 768px) {
-    .menu-toggle {
-        display: block;
-    }
-    .nav-menu {
-        display: none;
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 250px;
-        height: 100%;
-        background-color: #333;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px;
-        box-shadow: -2px 0 5px rgba(0, 0, 0, 0.5);
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
-    }
-    .nav-menu.active {
-        transform: translateX(0);
-        display: flex;
-    }
-    .nav-menu ul {
-        flex-direction: column;
-        width: 100%;
-    }
-    .nav-menu li {
-        margin: 10px 0;
-    }
-    .close-menu {
-        display: block;
-    }
+#### Code Example:
+
+```jsx
+import React, { useState, useEffect } from 'react';
+
+function FetchDataComponent() {
+  const [userData, setUserData] = useState(null);
+
+  useEffect(() => {
+    // Simulate data fetching
+    fetch('https://jsonplaceholder.typicode.com/users/1')
+      .then(response => response.json())
+      .then(data => setUserData(data)); // Update state with fetched data
+  }, []); // Empty dependency array, runs only once when component mounts
+
+  return (
+    <div>
+      {userData ? (
+        <div>
+          <h2>User Info:</h2>
+          <p>Name: {userData.name}</p>
+          <p>Email: {userData.email}</p>
+        </div>
+      ) : (
+        <p>Loading...</p>
+      )}
+    </div>
+  );
 }
 
+export default FetchDataComponent;
 ```
 
-1\. **Media Query for Mobile Devices**:
+#### Resulting Output:
 
-   - Targets screens with a maximum width of 768px.
+When the component loads, it fetches user data from the API and displays the user’s name and email. If the data hasn't arrived yet, it shows "Loading...".
 
-   - `.menu-toggle`: Displays the hamburger button.
+---
 
-   - `.nav-menu`: Hides the navigation menu by default, positions it off-screen to the right. Sets width, height, background color, and box shadow. Uses `transform: translateX(100%)` to position it off-screen and `transition` for smooth sliding.
+### Code Explanation:
 
-   - `.nav-menu.active`: Moves the navigation menu into view when the `active` class is added, using `transform: translateX(0)`.
+1. **`const [userData, setUserData] = useState(null);`**:
+   - We initialize a piece of state `userData` to store the fetched user data. It starts as `null` because we haven’t fetched anything yet.
 
-   - `.nav-menu ul`: Changes the layout of the unordered list to a column.
+2. **`useEffect(() => { ... }, []);`**:
+   - The `useEffect` hook fetches data from an API when the component is mounted. The **empty dependency array** `[]` ensures the effect runs only once after the initial render.
+   - Inside the effect, we use the `fetch` function to get user data from a public API. Once the data is fetched, we update the `userData` state with the result.
 
-   - `.nav-menu li`: Adjusts margin for list items.
+3. **Conditional Rendering**:
+   - If `userData` exists (i.e., the data has been fetched), we display the user's name and email.
+   - If `userData` is still `null`, we show a loading message.
 
-   - `.close-menu`: Displays the close button.
+---
 
-### JavaScript (`script.js`):
+### Example 3: Cleaning Up Effects
 
-```javascript
-document.addEventListener("DOMContentLoaded", function() {
-    const menuToggle = document.getElementById('menuToggle');
-    const closeMenu = document.getElementById('closeMenu');
-    const navMenu = document.getElementById('navMenu');
+Sometimes, your effects might add event listeners or create timers that need to be cleaned up when the component is no longer in use. You can return a **cleanup function** from `useEffect` to remove these listeners or timers.
 
-    if (menuToggle && navMenu && closeMenu) {
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
+#### Code Example:
 
-        closeMenu.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-        });
-    }
-});
+```jsx
+import React, { useState, useEffect } from 'react';
+
+function TimerComponent() {
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => {
+    // Start a timer
+    const intervalId = setInterval(() => {
+      setSeconds(prevSeconds => prevSeconds + 1);
+    }, 1000); // Increase seconds every second
+
+    // Cleanup: Clear the timer when the component unmounts
+    return () => clearInterval(intervalId);
+  }, []); // Empty dependency array: runs once on mount
+
+  return (
+    <div>
+      <p>Time elapsed: {seconds} seconds</p>
+    </div>
+  );
+}
+
+export default TimerComponent;
 ```
 
-### Explanation of Functionality:
+#### Resulting Output:
 
-1.  **DOMContentLoaded Event**:
+The component shows a timer that increments every second. When the component is unmounted, the timer is cleared to avoid memory leaks.
 
-    -   Ensures the DOM is fully loaded before running the script.
-    -   `document.addEventListener("DOMContentLoaded", function() { ... });` ensures that the script executes only after the entire HTML document has been loaded and parsed.
-2.  **Element Selection**:
+---
 
-    -   `const menuToggle = document.getElementById('menuToggle');`
-        -   Selects the hamburger button by its ID `menuToggle`.
-    -   `const closeMenu = document.getElementById('closeMenu');`
-        -   Selects the close button by its ID `closeMenu`.
-    -   `const navMenu = document.getElementById('navMenu');`
-        -   Selects the navigation menu by its ID `navMenu`.
-3.  **Checking Element Existence**:
+### Code Explanation:
 
-    -   `if (menuToggle && navMenu && closeMenu) { ... }` ensures that all necessary elements (`menuToggle`, `closeMenu`, and `navMenu`) are found before adding event listeners.
-4.  **Event Listeners**:
+1. **`useEffect(() => { ... return () => clearInterval(intervalId); }, []);`**:
+   - We start a timer using `setInterval`, which updates the `seconds` state every second.
+   - The cleanup function `clearInterval(intervalId)` stops the timer when the component is unmounted, preventing memory leaks.
+   - The **empty dependency array** ensures the effect runs only once when the component is first rendered.
 
-    -   `menuToggle.addEventListener('click', () => { navMenu.classList.toggle('active'); });`
-        -   Adds a click event listener to the hamburger button.
-        -   When the button is clicked, the `active` class is toggled on the navigation menu, which makes the menu slide into view if it is currently hidden, or hide it if it is currently visible.
-    -   `closeMenu.addEventListener('click', () => { navMenu.classList.remove('active'); });`
-        -   Adds a click event listener to the close button.
-        -   When the button is clicked, the `active` class is removed from the navigation menu, which slides the menu out of view.
+2. **`setSeconds(prevSeconds => prevSeconds + 1)`**:
+   - The state update function increments `seconds` by 1 every second.
 
-### Recap of Functionality:
+---
 
-1.  **Initial State**:
+### The Dependency Array
 
-    -   On mobile devices, the hamburger button is displayed, and the navigation menu is hidden off-screen to the right.
-2.  **Opening the Menu**:
+The **dependency array** in `useEffect` is crucial for controlling when your effect runs. Here’s how it works:
 
-    -   Clicking the hamburger button (`menuToggle`) toggles the `active` class on the navigation menu (`navMenu`), causing it to slide into view.
-3.  **Closing the Menu**:
+- **`[]` (Empty array)**: The effect runs **once**, after the initial render (component mount).
+- **No array**: The effect runs **after every render**, which can lead to performance issues.
+- **`[value1, value2, ...]`**: The effect runs **only when the values inside the array change**.
 
-    -   Clicking the close button (`closeMenu`) removes the `active` class from the navigation menu (`navMenu`), causing it to slide out of view.
+#### Example: Running an Effect Only When State Changes
 
+```jsx
+useEffect(() => {
+  console.log('Count changed!');
+}, [count]);
+```
 
-### Why Hamburger Menus Matter
+In this example, the effect runs only when the `count` value changes.
 
-- Hamburger menus improve the usability of websites on mobile devices.
+---
 
-- They help save screen space and make navigation more accessible.
+### Conclusion
 
-- Proper implementation enhances the overall user experience on mobile devices.
+In this lesson, we explored the `useEffect` hook in React and learned how to:
 
-## NOTE
+1. Perform side effects like updating the document title and fetching data from an API.
+2. Control when effects run using the dependency array.
+3. Clean up effects to prevent memory leaks, such as clearing timers.
 
-**There are many ways to implement a menu bar, so dont hesitate to research and try something different 😎**
+---
 
-### You're on your way to mastering responsive navigation in JavaScript! 🚀 Practice these techniques to enhance your web development skills! 💻
+### Summary
+
+- **`useEffect`** allows you to run side effects in functional components, like fetching data or interacting with the DOM.
+- The **dependency array** helps control when the effect runs: only once, after every render, or only when specific values change.
+- Cleaning up effects with a return function ensures that timers and event listeners are properly removed.
+
+---
+
+### Video Tutorial 📹
+
+Check out these video tutorials to learn more about the `useEffect` Hook:
+
+- [useEffect Hook](https://www.youtube.com/watch?v=gv9ugDJ1ynU&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=14)
+
+- [useEffect Dependency Array](https://www.youtube.com/watch?v=jQc_bTFZ5_I&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=15)
+
+For a more detailed explanation about how useEffect works, watch this [VIDEO](https://www.youtube.com/watch?v=-4XpG5_Lj_o)
+
+---
+
+## Experiment with `useEffect` and see how it helps you manage side effects efficiently!

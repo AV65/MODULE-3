@@ -1,246 +1,221 @@
-# Lesson 3 - Understanding the `useEffect` Hook in React ⚛️
+# Lesson 3 - Passing Data and Functions with Props in React 📦
 
 ## Learning Objectives
 
-- Understand what the `useEffect` hook is in React.
-- Learn how to use `useEffect` for side effects like data fetching or DOM updates.
-- Understand the use of the **dependency array** to control when `useEffect` runs.
-- Learn how to clean up effects to avoid memory leaks.
+- Understand what **props** are in React and why they are important.
+- Learn how to pass data from one component to another using props.
+- Explore how to pass functions as props to handle events in child components.
+- Understand how to access props inside a component.
 
 ---
 
-### What is a Hook in React?
+### Introduction to Props in React
 
-In React, **Hooks** are special functions that let you use React features (like state and lifecycle methods) inside functional components. They allow us to add interactivity and side effects to our components without using class components.
+**Props** (short for "properties") are a way to pass data from one component to another in React. Props allow parent components to share information with child components, making components reusable and dynamic. Think of props as the way to give "input" to components.
 
-One of the most important hooks is `useEffect`, which helps us perform **side effects** such as:
-
-- Fetching data from an API
-- Directly interacting with the DOM (e.g., adding event listeners)
-- Performing network requests
-- Updating the document title
+In this lesson, we will explore how to use props to pass data and functions between components.
 
 ---
 
-### Introduction to `useEffect`
+### 1. Passing Data with Props
 
-The `useEffect` hook allows you to run side effects in your components after rendering. By default, it runs after every render, but you can control when it runs by using the **dependency array**.
+Props allow us to pass data from a **parent** component to a **child** component. The parent component sends data to the child, and the child can use this data in its rendering.
 
-Here’s a simple structure of `useEffect`:
+#### Example:
 
 ```jsx
-useEffect(() => {
-  // Code to run (side effect)
-}, [dependencies]);
-```
+import React from 'react';
 
-- The first argument is a function where you write the side effect.
-- The second argument is an optional **dependency array** that tells React when to re-run the effect. If it’s empty, the effect will run only once after the component is first rendered.
+// Child Component
+function Greeting(props) {
+  return <h1>Hello, {props.name}!</h1>;
+}
 
----
-
-### Example 1: Changing the Document Title
-
-Let’s start with a basic example. We’ll use `useEffect` to change the document title based on a piece of state.
-
-#### Code Example:
-
-```jsx
-import React, { useState, useEffect } from 'react';
-
-function TitleUpdater() {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    // This effect updates the document title
-    document.title = `You clicked ${count} times`;
-  }, [count]); // Dependency array with 'count'
-
+// Parent Component
+function App() {
   return (
     <div>
-      <p>You clicked {count} times</p>
-      <button onClick={() => setCount(count + 1)}>Click Me!</button>
+      <Greeting name="John" /> {/* Passing 'John' as a prop */}
     </div>
   );
 }
 
-export default TitleUpdater;
+export default App;
 ```
 
-#### Resulting Output:
+---
 
-When you click the button, the count increases, and the document title is updated to reflect the number of clicks (e.g., "You clicked 3 times").
+**Resulting Output:** The child component will display "Hello, John!" in an `h1` element.
 
 ---
 
 ### Code Explanation:
 
-1. **`const [count, setCount] = useState(0);`**:
-   - We create a piece of state called `count` with an initial value of `0`. The `setCount` function updates the value of `count`.
+1. **Child Component (`Greeting`)**:
+   - **`function Greeting(props)`**: The child component `Greeting` receives an argument called `props`. This contains the data passed from the parent component.
+   - **`{props.name}`**: We access the `name` prop using `props.name`. In this case, it outputs the value passed from the parent, which is "John".
 
-2. **`useEffect(() => { ... }, [count]);`**:
-   - This is the `useEffect` hook. The function inside runs after every render.
-   - **`document.title = ...`** changes the title of the browser tab based on the current `count` value.
-   - The **dependency array** `[count]` ensures that this effect only runs when `count` changes, not on every render.
-
-3. **`<button onClick={() => setCount(count + 1)}>Click Me!</button>`**:
-   - When the button is clicked, `setCount` is called, increasing the value of `count` by 1.
+2. **Parent Component (`App`)**:
+   - **`<Greeting name="John" />`**: Here, we are passing a prop named `name` with the value `"John"` to the `Greeting` component.
 
 ---
 
-### Example 2: Fetching Data from an API
+### 2. Passing Multiple Props
 
-In this example, we’ll use `useEffect` to fetch data from an API. We will simulate fetching user data when the component first loads.
+You can pass multiple props to a child component by simply adding more attributes.
 
-#### Code Example:
+#### Example:
 
 ```jsx
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 
-function FetchDataComponent() {
-  const [userData, setUserData] = useState(null);
+// Child Component
+function Greeting(props) {
+  return (
+    <h1>
+      Hello, {props.name}! You are {props.age} years old.
+    </h1>
+  );
+}
 
-  useEffect(() => {
-    // Simulate data fetching
-    fetch('https://jsonplaceholder.typicode.com/users/1')
-      .then(response => response.json())
-      .then(data => setUserData(data)); // Update state with fetched data
-  }, []); // Empty dependency array, runs only once when component mounts
-
+// Parent Component
+function App() {
   return (
     <div>
-      {userData ? (
-        <div>
-          <h2>User Info:</h2>
-          <p>Name: {userData.name}</p>
-          <p>Email: {userData.email}</p>
-        </div>
-      ) : (
-        <p>Loading...</p>
-      )}
+      <Greeting name="John" age={25} /> {/* Passing name and age as props */}
     </div>
   );
 }
 
-export default FetchDataComponent;
+export default App;
 ```
 
-#### Resulting Output:
+---
 
-When the component loads, it fetches user data from the API and displays the user’s name and email. If the data hasn't arrived yet, it shows "Loading...".
+**Resulting Output:** The child component will display "Hello, John! You are 25 years old."
 
 ---
 
 ### Code Explanation:
 
-1. **`const [userData, setUserData] = useState(null);`**:
-   - We initialize a piece of state `userData` to store the fetched user data. It starts as `null` because we haven’t fetched anything yet.
-
-2. **`useEffect(() => { ... }, []);`**:
-   - The `useEffect` hook fetches data from an API when the component is mounted. The **empty dependency array** `[]` ensures the effect runs only once after the initial render.
-   - Inside the effect, we use the `fetch` function to get user data from a public API. Once the data is fetched, we update the `userData` state with the result.
-
-3. **Conditional Rendering**:
-   - If `userData` exists (i.e., the data has been fetched), we display the user's name and email.
-   - If `userData` is still `null`, we show a loading message.
+1. **`<Greeting name="John" age={25} />`**:
+   - We pass two props: `name` with the value `"John"` and `age` with the value `25`. 
+   - In the child component, we access `props.name` and `props.age` to display the message.
 
 ---
 
-### Example 3: Cleaning Up Effects
+### 3. Passing Functions as Props
 
-Sometimes, your effects might add event listeners or create timers that need to be cleaned up when the component is no longer in use. You can return a **cleanup function** from `useEffect` to remove these listeners or timers.
+Props can also be used to pass **functions** from the parent component to the child component. This allows the child component to trigger actions defined in the parent component.
 
-#### Code Example:
+#### Example:
 
 ```jsx
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 
-function TimerComponent() {
-  const [seconds, setSeconds] = useState(0);
+// Child Component
+function ButtonComponent(props) {
+  return <button onClick={props.handleClick}>Click Me</button>;
+}
 
-  useEffect(() => {
-    // Start a timer
-    const intervalId = setInterval(() => {
-      setSeconds(prevSeconds => prevSeconds + 1);
-    }, 1000); // Increase seconds every second
-
-    // Cleanup: Clear the timer when the component unmounts
-    return () => clearInterval(intervalId);
-  }, []); // Empty dependency array: runs once on mount
+// Parent Component
+function App() {
+  const handleClick = () => {
+    alert('Button clicked!');
+  };
 
   return (
     <div>
-      <p>Time elapsed: {seconds} seconds</p>
+      <ButtonComponent handleClick={handleClick} /> {/* Passing function as a prop */}
     </div>
   );
 }
 
-export default TimerComponent;
+export default App;
 ```
 
-#### Resulting Output:
+---
 
-The component shows a timer that increments every second. When the component is unmounted, the timer is cleared to avoid memory leaks.
+**Resulting Output:** When you click the button, an alert will pop up with the message "Button clicked!"
 
 ---
 
 ### Code Explanation:
 
-1. **`useEffect(() => { ... return () => clearInterval(intervalId); }, []);`**:
-   - We start a timer using `setInterval`, which updates the `seconds` state every second.
-   - The cleanup function `clearInterval(intervalId)` stops the timer when the component is unmounted, preventing memory leaks.
-   - The **empty dependency array** ensures the effect runs only once when the component is first rendered.
+1. **Child Component (`ButtonComponent`)**:
+   - **`onClick={props.handleClick}`**: We attach the `handleClick` function (passed via props) to the button's `onClick` event. When the button is clicked, the function is executed.
 
-2. **`setSeconds(prevSeconds => prevSeconds + 1)`**:
-   - The state update function increments `seconds` by 1 every second.
+2. **Parent Component (`App`)**:
+   - **`const handleClick = () => { ... }`**: This is the function we want to execute when the button is clicked. It displays an alert.
+   - **`<ButtonComponent handleClick={handleClick} />`**: We pass the `handleClick` function as a prop to the `ButtonComponent`.
 
 ---
 
-### The Dependency Array
+### 4. Accessing Props with Destructuring
 
-The **dependency array** in `useEffect` is crucial for controlling when your effect runs. Here’s how it works:
+Instead of using `props.name`, you can use **destructuring** to simplify the way you access props.
 
-- **`[]` (Empty array)**: The effect runs **once**, after the initial render (component mount).
-- **No array**: The effect runs **after every render**, which can lead to performance issues.
-- **`[value1, value2, ...]`**: The effect runs **only when the values inside the array change**.
-
-#### Example: Running an Effect Only When State Changes
+#### Example:
 
 ```jsx
-useEffect(() => {
-  console.log('Count changed!');
-}, [count]);
+import React from 'react';
+
+// Child Component with destructuring
+function Greeting({ name, age }) {
+  return (
+    <h1>
+      Hello, {name}! You are {age} years old.
+    </h1>
+  );
+}
+
+// Parent Component
+function App() {
+  return (
+    <div>
+      <Greeting name="John" age={25} /> {/* Passing props */}
+    </div>
+  );
+}
+
+export default App;
 ```
 
-In this example, the effect runs only when the `count` value changes.
+---
+
+### Code Explanation:
+
+1. **`function Greeting({ name, age })`**:
+   - Here, instead of using `props.name` and `props.age`, we use **destructuring** to directly extract the `name` and `age` props, making the code shorter and cleaner.
 
 ---
 
 ### Conclusion
 
-In this lesson, we explored the `useEffect` hook in React and learned how to:
-
-1. Perform side effects like updating the document title and fetching data from an API.
-2. Control when effects run using the dependency array.
-3. Clean up effects to prevent memory leaks, such as clearing timers.
+In this lesson, we learned how to use **props** to pass data and functions between components in React. Props allow parent components to send data and trigger functions in child components, making our components more reusable and dynamic.
 
 ---
 
-### Summary
+### Summary:
 
-- **`useEffect`** allows you to run side effects in functional components, like fetching data or interacting with the DOM.
-- The **dependency array** helps control when the effect runs: only once, after every render, or only when specific values change.
-- Cleaning up effects with a return function ensures that timers and event listeners are properly removed.
+- **Props** are used to pass data and functions from parent to child components.
+- Props make components reusable by allowing us to customize them with different data.
+- You can pass **multiple props** by simply adding more attributes.
+- **Functions** can also be passed as props to allow child components to trigger actions in the parent.
+- You can use **destructuring** to simplify how you access props inside components.
 
 ---
 
 ### Video Tutorial 📹
 
-Check out these video tutorials to learn more about the `useEffect` Hook:
+Check out this video tutorial to learn more about props in React:
 
-- [useEffect Hook](https://www.youtube.com/watch?v=gv9ugDJ1ynU&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=14)
-- [useEffect Dependency Array](https://www.youtube.com/watch?v=jQc_bTFZ5_I&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=15)
+- [Props](https://www.youtube.com/watch?v=kj-1Z6ieWf8)
 
----
+- [Reusing Components with Props](https://www.youtube.com/watch?v=kj-1Z6ieWf8)
 
-## Experiment with `useEffect` and see how it helps you manage side effects efficiently!
+- [Props in React](https://www.youtube.com/watch?v=kj-1Z6ieWf8)
+
+--- 
+
+## Experiment with props to make your components more dynamic! Happy coding! 👩‍💻👨‍💻

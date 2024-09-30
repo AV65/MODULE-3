@@ -213,6 +213,8 @@ Check out this video tutorial to learn more about the `useState` Hook:
 
 - [useState Hook](https://www.youtube.com/watch?v=4pO-HcG2igk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=8)
 
+The useState Hook can also be used to output a list of items. An example is illustrated in this [VIDEO](https://www.youtube.com/watch?v=4pO-HcG2igk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=9)
+
 ---
 
 ## Practice with `useState` to make your React components more interactive! Happy coding! 👩‍💻👨‍💻
