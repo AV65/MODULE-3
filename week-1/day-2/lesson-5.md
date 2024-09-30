@@ -229,7 +229,11 @@ In this lesson, we learned how to fetch data from an API using the `useEffect` h
 
 Check out these video tutorials to learn more about fetching data with `useEffect`:
 
-- [Fetching Data with useEffect](https://www.youtube.com/watch?v=jQc_bTFZ5_I)
+- [Fetching Data with useEffect](https://www.youtube.com/watch?v=qdCHEUaFhBk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=17)
+
+- [Conditional Loading Message](https://www.youtube.com/watch?v=qdCHEUaFhBk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=18)
+
+- [Handle Fetch Errors](https://www.youtube.com/watch?v=qdCHEUaFhBk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=19)
 
 ---
 
