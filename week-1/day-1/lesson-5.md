@@ -16,7 +16,7 @@ In React, you can style components in several ways to create visually appealing 
 React offers different options for styling:
 
 1. **Inline Styles** – Defining styles directly within the component.
-2. **CSS Classes** – Using external stylesheets and class names for styling.
+2. **CSS Classes (Prefered)** – Using external stylesheets and class names for styling.
 3. **CSS Modules** – Scoped CSS for avoiding conflicts in large applications.
 4. **Styled Components** – A third-party library that combines styling and JavaScript logic.
 
@@ -69,7 +69,7 @@ export default InlineStyledComponent;
 
 ---
 
-### 2. CSS Classes
+### 2. CSS Classes (Prefered)
 
 A more common way to style React applications is by using external stylesheets and CSS class names. This allows for better separation of concerns and keeps the styles more maintainable.
 
@@ -249,9 +249,12 @@ In this lesson, we explored four different ways to add styles to a React applica
 
 ### Video Tutorial 📹
 
-Watch these tutorials to learn more about styling in React:
+Watch thi tutorials to learn more about styling in React:
 
-- [Inline Styles in React](https://www.youtube.com/watch?v=R1Pf2wCi-js)
+- [Inline Styles in React](https://www.youtube.com/watch?v=NbTrGcz4DW8&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=6)
+
+To understand more complex use cases, watch these videos:
+
 - [CSS Classes and External Stylesheets](https://www.youtube.com/watch?v=TrfZW0EBuvg)
 - [CSS Modules in React](https://www.youtube.com/watch?v=EFTGxXPbZ_8)
 - [Styled Components in React](https://www.youtube.com/watch?v=02zO0hZmwnw)
