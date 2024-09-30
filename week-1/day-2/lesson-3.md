@@ -208,13 +208,13 @@ In this lesson, we learned how to use **props** to pass data and functions betwe
 
 ### Video Tutorial 📹
 
-Check out this video tutorial to learn more about props in React:
+Check out these video tutorials to learn more about props in React:
 
-- [Props](https://www.youtube.com/watch?v=kj-1Z6ieWf8)
+- [Props](https://www.youtube.com/watch?v=PHaECbrKgs0&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=11)
 
-- [Reusing Components with Props](https://www.youtube.com/watch?v=kj-1Z6ieWf8)
+- [Reusing Components with Props](https://www.youtube.com/watch?v=PHaECbrKgs0&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=12)
 
-- [Props in React](https://www.youtube.com/watch?v=kj-1Z6ieWf8)
+- [Functions as Props](https://www.youtube.com/watch?v=PHaECbrKgs0&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=13)
 
 --- 
 
