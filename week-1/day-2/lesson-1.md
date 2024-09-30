@@ -1,4 +1,4 @@
-# Lesson 6 - Handling Click Events in React 🖱️
+# Lesson 1 - Handling Click Events in React 🖱️
 
 ## Learning Objectives
 
