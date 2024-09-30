@@ -1,4 +1,4 @@
-# Lesson 3 - Understanding the `useEffect` Hook in React ⚛️
+# Lesson 4 - Understanding the `useEffect` Hook in React ⚛️
 
 ## Learning Objectives
 
