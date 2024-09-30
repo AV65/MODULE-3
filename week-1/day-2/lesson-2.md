@@ -211,7 +211,7 @@ In this lesson, we covered the `useState` Hook, a fundamental tool for managing 
 
 Check out this video tutorial to learn more about the `useState` Hook:
 
-- [useState Hook](https://www.youtube.com/watch?v=O6P86uwfdR0)
+- [useState Hook](https://www.youtube.com/watch?v=4pO-HcG2igk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=8)
 
 ---
 
