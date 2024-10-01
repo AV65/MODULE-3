@@ -260,7 +260,7 @@ To understand more complex use cases, watch these videos:
 - [Using Inline Styles](https://drive.google.com/file/d/1fJHaf7CwrQaIYK7Dx-pCVuCOQL_SwVQ2/view?usp=drive_link)
 - [Dynamic Inline Styles](https://drive.google.com/file/d/1tl9KEq68T1yse3C3kUvH0YzrZXxtNyVC/view?usp=drive_link)
 - [Conditional CSS Classes](https://drive.google.com/file/d/1gbNSw8dysUiX8HQmUzH6qnDY2nsL1Jlg/view?usp=drive_link)
-- [CSS Modules](https://www.youtube.com/watch?v=02zO0hZmwnw)
+- [CSS Modules](https://drive.google.com/file/d/1lucg7Hmlxxs6M2Znqu-uKpwnT5dqzeYL/view?usp=drive_link)
 
 ---
 
