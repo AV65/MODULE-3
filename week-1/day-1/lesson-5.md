@@ -255,7 +255,7 @@ Watch thi tutorials to learn more about styling in React:
 
 To understand more complex use cases, watch these videos:
 
-- [Using Global Stylesheets](https://www.youtube.com/watch?v=TrfZW0EBuvg)
+- [Using Global Stylesheets](https://drive.google.com/file/d/1_qNPxb4Q2Sac-NBiXsuweeVh6SZ7Ih6s/view?usp=drive_link)
 - [Component Stylesheets](https://www.youtube.com/watch?v=EFTGxXPbZ_8)
 - [Using Inline Styles](https://www.youtube.com/watch?v=02zO0hZmwnw)
 - [Dynamic Inline Styles](https://www.youtube.com/watch?v=02zO0hZmwnw)
