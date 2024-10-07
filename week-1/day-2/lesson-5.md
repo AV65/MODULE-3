@@ -237,4 +237,4 @@ Check out these video tutorials to learn more about fetching data with `useEffec
 
 ---
 
-## Practice fetching data from your favorite APIs and handle loading and errors efficiently!
+## Practice fetching data from your favorite APIs and handle loading and errors efficiently!!
