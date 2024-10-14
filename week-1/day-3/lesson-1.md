@@ -238,4 +238,4 @@ In this lesson, we covered the basics of React Router v6, including:
 
 ---
 
-## Practice and experiment with different routing techniques to enhance your React app's user experience! Happy coding!! 👩‍💻👨‍💻
+## Practice and experiment with different routing techniques to enhance your React app's user experience! Happy coding!!! 👩‍💻👨‍💻
