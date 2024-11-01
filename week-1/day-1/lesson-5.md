@@ -249,18 +249,9 @@ In this lesson, we explored four different ways to add styles to a React applica
 
 ### Video Tutorial 📹
 
-Watch thi tutorials to learn more about styling in React:
+Watch this tutorials to learn more about styling in React:
 
-- [Inline Styles in React](https://www.youtube.com/watch?v=NbTrGcz4DW8&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=6)
-
-To understand more complex use cases, watch these videos:
-
-- [Using Global Stylesheets](https://drive.google.com/file/d/1_qNPxb4Q2Sac-NBiXsuweeVh6SZ7Ih6s/view?usp=drive_link)
-- [Component Stylesheets](https://drive.google.com/file/d/1hJRrY-WSzniXGFD1jY7XETvf9Zag6BOX/view?usp=drive_link)
-- [Using Inline Styles](https://drive.google.com/file/d/1fJHaf7CwrQaIYK7Dx-pCVuCOQL_SwVQ2/view?usp=drive_link)
-- [Dynamic Inline Styles](https://drive.google.com/file/d/1tl9KEq68T1yse3C3kUvH0YzrZXxtNyVC/view?usp=drive_link)
-- [Conditional CSS Classes](https://drive.google.com/file/d/1gbNSw8dysUiX8HQmUzH6qnDY2nsL1Jlg/view?usp=drive_link)
-- [CSS Modules](https://drive.google.com/file/d/1lucg7Hmlxxs6M2Znqu-uKpwnT5dqzeYL/view?usp=drive_link)
+- [Adding Styles in React](https://www.youtube.com/watch?v=NbTrGcz4DW8&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=6)
 
 ---
 

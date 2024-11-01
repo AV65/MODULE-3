@@ -233,8 +233,7 @@ In this lesson, we covered the basics of React Router v6, including:
 
 ### Video Tutorials 📹
 
-- [Introduction to React Router](https://www.youtube.com/watch?v=Law7wfdg_ls)
-- [React Router v6 Tutorial](https://www.youtube.com/watch?v=59IXY5IDrBA)
+- [React Router v6 Tutorial Playlist](https://www.youtube.com/playlist?list=PL8p2I9GklV46L0l9WB6wBYV87j8AcraJX)
 
 ---
 
