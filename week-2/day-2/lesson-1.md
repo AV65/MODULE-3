@@ -1,3 +1,3 @@
-# Project: Find a Hotel Website 🏨 (Mobile View ONLY)
+# Project: Startup Website I (Responsive)
 
-## 🚀 Day 2 has been reserved for project completion. You should create a PR before the end of the day.
+## 🚀 Day 2 has been reserved for project completion.
