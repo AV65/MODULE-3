@@ -155,7 +155,16 @@ As you explore animations, consider how they can elevate your web designs and en
 
 ---
 
+### Video Tutorials 📹
+
+To learn more about Framer Motion, watch the playlist below
+
+- [Framer Motion Playlist](https://www.youtube.com/playlist?list=PL4cUxeGkcC9iHDnQfTHEVVceOEBsOf07i)
+
+
+---
+
 ### Additional Resources
 
 - [Framer Motion Documentation](https://www.framer.com/docs/)
-- [Framer Motion Playlist](https://www.youtube.com/playlist?list=PL4cUxeGkcC9iHDnQfTHEVVceOEBsOf07i)
+
