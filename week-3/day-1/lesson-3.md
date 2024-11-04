@@ -158,5 +158,4 @@ As you explore animations, consider how they can elevate your web designs and en
 ### Additional Resources
 
 - [Framer Motion Documentation](https://www.framer.com/docs/)
-- [CSS Animations and Transitions](https://css-tricks.com/almanac/properties/a/animation/)
-- [Accessibility Considerations for Animations](https://www.w3.org/WAI/WCAG21/quickref/#animation)
+- [Framer Motion Playlist](https://www.youtube.com/playlist?list=PL4cUxeGkcC9iHDnQfTHEVVceOEBsOf07i)
