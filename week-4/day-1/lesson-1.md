@@ -1,4 +1,4 @@
-# Project: Recipe Website 🍽️ (Responsive)
+# Project: Design a Travel Website 🌍 (Mobile & Desktop View Fully Responsive)
 ## 🚀 Week 4 has been reserved for project completion.
 
 ### You are expected to get your project approved before 11:59PM on day 5 to pass the Module.
