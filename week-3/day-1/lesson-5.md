@@ -27,7 +27,7 @@ By following the Figma design provided, you will create a startup website that l
 
 You should have already completed the designs for the Homepage and Portfolio pages. In this project, you are required to add the Our Services and Contact Us pages.
 
-Please ensure that the input fields on the Contact Us page are being tracked using the useState hook. Additionally, you should incorporate a custom map that displays your home or office address as the location marker.
+Please ensure that the input fields on the Contact Us page are being tracked using the useState hook. Additionally, you should incorporate a custom map that displays your home or office address as the location marker. Animations should be added to the website using Framer Motion. Feel free to add any type of animation of your choice. You can visit sites like [konectin.org](https://konectin.org) for animation ideas.
 
 ## Figma Design Template
 
