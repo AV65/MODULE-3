@@ -1,2 +1,3 @@
-# Project: Design a Travel Website 🌍 (Desktop View)
-## 🚀 Day 2 has been reserved for project completion.
+# Project: Startup Website II (Responsive)
+
+## 🚀 Day 3 has been reserved for project completion.
