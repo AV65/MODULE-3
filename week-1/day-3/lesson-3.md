@@ -1,4 +1,4 @@
-# Lesson 3 - Understanding `.gitignore` in React Projects 🌟
+# Lesson 3 - Understanding `.gitignore`
 
 ## Learning Objectives
 
@@ -162,4 +162,4 @@ Thumbs.db
 
 ---
 
-Experiment with `.gitignore` in your React projects to keep your repositories clean and secure. Happy coding! 👩‍💻👨‍💻
+### Experiment with `.gitignore` in your React projects to keep your repositories clean and secure. Happy coding! 👩‍💻👨‍💻
