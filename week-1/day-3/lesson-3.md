@@ -156,4 +156,10 @@ Thumbs.db
 
 ---
 
+### Video Tutorials 📹
+
+- [How to use the gitignore file](https://www.youtube.com/watch?v=1Qk8jrBrp9o)
+
+---
+
 Experiment with `.gitignore` in your React projects to keep your repositories clean and secure. Happy coding! 👩‍💻👨‍💻
